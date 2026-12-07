@@ -46,10 +46,10 @@ Same person, but `"smoker": "no"`, and the prediction drops to about 4590. Smoki
 
 | Field | Allowed values |
 |---|---|
-| `age` | whole number, 18 to 64 |
+| `age` | whole number, 18 to 65 |
 | `sex` | `male` or `female` |
-| `bmi` | number, above 15 and below 60 |
-| `children` | whole number, 0 to 5 |
+| `bmi` | number, above 15 and below 80 |
+| `children` | whole number, 0 to 10 |
 | `smoker` | `yes` or `no` |
 | `region` | `southwest`, `southeast`, `northwest`, `northeast` |
 
