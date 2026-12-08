@@ -55,7 +55,7 @@ Same person, but `"smoker": "no"`, and the prediction drops to about 4590. Smoki
 
 ## Input handling
 
-I added this after catching a real bug. While testing, I typed `"Male"` with a capital M. The model never saw that spelling in training, and instead of crashing, the encoder quietly treated it as an unknown category and returned a slightly wrong number with only a warning. A silent wrong answer is worse than an error.
+I added this after catching a real bug. While testing, I typed `"Male"` with a capital M. The model never saw that spelling in training, and instead of crashing, the encoder quietly treated it as an unknown category and returned a slightly wrong number with only a warning. A silent wrong answer is worse than an error. Because the encoder uses `drop="first"` together with `handle_unknown="ignore"`, an unknown value is encoded exactly like the dropped baseline category. So `"Male"` was really being treated as `female`. The same problem is far worse for `smoker`: `"Yes"` would be treated as `no`. For the example person above, that means about 4590 instead of 16873, with only a warning and no error.
 
 So the API now does two things before the model sees anything:
 
